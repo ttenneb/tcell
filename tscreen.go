@@ -1220,6 +1220,10 @@ func (t *tScreen) buildMouseEvent(x, y, btn int) *EventMouse {
 		button = WheelUp
 	case 0x41:
 		button = WheelDown
+	case 0x42:
+		button = WheelLeft
+	case 0x43:
+		button = WheelRight
 	}
 
 	if btn&0x4 != 0 {
@@ -1328,7 +1332,7 @@ func (t *tScreen) parseSgrMouse(buf *bytes.Buffer, evs *[]Event) (bool, bool) {
 			y = val - 1
 
 			motion = (btn & 32) != 0
-			scroll = (btn & 0x42) == 0x40
+			scroll = (btn & 0x40) != 0
 			btn &^= 32
 			if b[i] == 'm' {
 				// mouse release, clear all buttons
